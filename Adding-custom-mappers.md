@@ -1,4 +1,3 @@
-# Adding custom mappers
 The most intriguing plugin's feature is the possibility to extend it to support new even most exotic syntaxes. 
 
 There are two way of achieving this: with a dedicated mapper script or by using generic mapper with the syntax specific Regex definitions in the user settings. 
