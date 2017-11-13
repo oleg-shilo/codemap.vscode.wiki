@@ -1,0 +1,139 @@
+# Adding custom mappers
+The most intriguing plugin's feature is the possibility to extend it to support new even most exotic syntaxes. 
+
+There are two way of achieving this: with a dedicated mapper script or by using generic mapper with the syntax specific Regex definitions in the user settings. 
+
+## Mapping basics
+Any mapper produces a map definition - collection of strings/lines where every line describes a _code map_ item via a very simple format:
+```
+[indent]<name>|<line>|<icon>
+```
+`indent` - the whitespace indent is optional and is used to express the code nesting (if applicable).</br> 
+`name` - display name of the navigatable code member</br>
+`line` - line number to navigate to</br>
+`icon` - name of the predefined icon:
+- class
+- interface
+- function
+- property
+- document
+- level1
+- level2
+- level3
+- none
+
+Below is a sample map definition produced by the built-in Python mapper:
+```
+def settings()|1|function
+class NavigateCodeMap|4|class
+    def highlight_line()|6|function
+    def keep_going_down()|9|function
+        def indented()|11|function
+    def keep_going_up()|16|function
+        def indented()|18|function
+        def up()|23|function
+def down()|26|function
+```
+And this is how this map is transformed into the code tree: 
+
+![](https://raw.githubusercontent.com/oleg-shilo/codemap.vscode/master/resources/images/tree_mode.png)
+
+## Mapping with a dedicated mapper
+A dedicated mapper is nothing else but a JS file implementing a very simple routine (class `mapper` method `generate`) that produces the map definition by analyzing the VS document passed as a method parameter. 
+
+The sample below is a simple mapper that produces the map of the MD file. The mapping handles entries for lines starting with `'###'`, `'##'`, `#` and containing images. 
+
+```JS
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const fs = require("fs");
+
+class mapper {
+
+    static read_all_lines(file) {
+        let text = fs.readFileSync(file, 'utf8');
+        return text.split(/\r?\n/g);
+    }
+
+    static generate(file) {
+        let members = [];
+        try {
+            let line_num = 0; 
+            let image_index = 1;
+            mapper
+                .read_all_lines(file)
+                .forEach(line => {
+                    line_num++;
+                    line = line.trimStart();
+                    if (line.startsWith("### "))
+                        members.push(`${line.substr(4)}|${line_num}|level3`);
+                    else if (line.startsWith("## "))
+                        members.push(`${line.substr(3)}|${line_num}|level2`);
+                    else if (line.startsWith("# "))
+                        members.push(`${line.substr(2)}|${line_num}|level1`);
+                    else if (line.startsWith("![image]"))
+                        members.push(`<image ${image_index++}>|${line_num}|none`);
+            });
+        }
+        catch (error) {
+        }
+        return members;
+    }
+}
+exports.mapper = mapper;
+``` 
+And the produced map:
+
+![](https://raw.githubusercontent.com/oleg-shilo/codemap.vscode/master/resources/images/sample_md.png)
+
+In order to enable dedicated mapper you will need to add the corresponding entry to your user settings:
+
+```JSON
+"codemap.md": "E:\\User\\Projects\\VSCode\\mapper_md.js",
+```
+
+## Mapping with the generic mapper
+
+The plugin comes with a built-in _generic mapper_, which is a specially designed mapper that uses set of Regex values from the settings file to produce the map. While it's not as generic and powerful as a dedicated mapper it gives user ability to quickly add support for mapping new syntaxes by simply listing the most important tokens of the syntax (e.g. keywords) in the settings and avoid dealing with teh scripts.
+
+Below is the sample of the MD syntax mapper, which deliverers the practically the same functionality as the `mapper_md.js` sample:
+
+```JSON
+"codemap.md": [
+    {
+      "pattern": "^(\\s*)### (.*)",
+      "clear": "##",
+      "prefix": " -",
+      "icon": "level3"
+    },
+    {
+      "pattern": "^(\\s*)## (.*)",
+      "clear": "##",
+      "prefix": " ",
+      "icon": "level2"
+    },
+    {
+      "pattern": "^(\\s*)# (.*)",
+      "clear": "#",
+      "prefix": "",
+      "icon": "level1"
+    },
+    {
+      "pattern": "!\\[image\\]",
+      "clear": "![image]",
+      "prefix": "<image>",
+      "icon": "none"
+    }
+  ],
+```
+And the produced map:
+
+![](https://raw.githubusercontent.com/oleg-shilo/codemap.vscode/master/resources/images/sample2_md.png)
+
+### Generic mapper rules
+
+`pattern`: the pattern value for the RegExp to match the string that needs to be presented in the map.<br>
+`clear`: A `|`-delimited string values to be removed form the match returned by `pattern`.<br>
+`prefix`: Optional prefix to be added to the _code map_ entry displayed text (e.g. "section ").<br>
+`suffix`: Optional suffix to be added to the _code map_ entry displayed text (e.g. ":").<br>
+`icon`: name of the predefined icon<br>
