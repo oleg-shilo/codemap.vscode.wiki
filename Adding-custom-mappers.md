@@ -7,9 +7,12 @@ Any mapper produces a map definition - collection of strings/lines where every l
 ```
 [indent]<name>|<line>|<icon>
 ```
-`indent` - the whitespace indent is optional and is used to express the code nesting (if applicable).</br> 
-`name` - display name of the navigatable code member</br>
-`line` - line number to navigate to</br>
+`indent` - the whitespace indent is optional and is used to express the code nesting (if applicable).
+
+`name` - display name of the navigatable code member
+
+`line` - line number to navigate to
+
 `icon` - name of the predefined icon:
 - class
 - interface
@@ -131,8 +134,8 @@ And the produced map:
 
 ### Generic mapper rules
 
-`pattern`: the pattern value for the RegExp to match the string that needs to be presented in the map.<br>
-`clear`: A `|`-delimited string values to be removed form the match returned by `pattern`.<br>
-`prefix`: Optional prefix to be added to the _code map_ entry displayed text (e.g. "section ").<br>
-`suffix`: Optional suffix to be added to the _code map_ entry displayed text (e.g. ":").<br>
-`icon`: name of the predefined icon<br>
+`pattern`:   the pattern value for the RegExp to match the string that needs to be presented in the map.<br>
+`clear`:   A |-delimited string values to be removed form the match returned by `pattern`.<br>
+`prefix`:   Optional prefix to be added to the _code map_ entry displayed text (e.g. "section ").<br>
+`suffix`:   Optional suffix to be added to the _code map_ entry displayed text (e.g. ":").<br>
+`icon`:   The name of the predefined icon<br>
