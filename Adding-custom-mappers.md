@@ -7,7 +7,7 @@ Any mapper produces a map definition - collection of strings/lines where every l
 ```
 [indent]<name>|<line>|<icon>
 ```
-`indent` - the whitespace indent is optional and is used to express the code nesting (if applicable).
+`indent` - the whitespace indent is optional and is used to express the code nesting (if applicable). Indentation wrks pretty much like in Python syntax.
 
 `name` - display name of the navigatable code member
 
