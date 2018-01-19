@@ -43,7 +43,7 @@ And this is how this map is transformed into the code tree:
 ## Mapping with a dedicated mapper
 A dedicated mapper is nothing else but a JS file implementing a very simple routine (class `mapper` method `generate`) that produces the map definition by analyzing the VS document passed as a method parameter. 
 
-The sample below is a simple mapper that produces the map of the MD file. The mapping handles entries for lines starting with `'###'`, `'##'`, `#` and containing images. 
+The sample below is a simple mapper that produces the map of the MD (Markdown syntax) file. The mapping handles entries for lines starting with `'###'`, `'##'`, `#` and containing images. 
 
 ```JS
 "use strict";
@@ -88,15 +88,17 @@ And the produced map:
 
 ![](https://raw.githubusercontent.com/oleg-shilo/codemap.vscode/master/resources/images/sample_md.png)
 
-In order to enable dedicated mapper you will need to add the corresponding entry to your user settings:
+In order to enable dedicated mapper you will need to save its content in the JavaScript file (e.g. `mapper_md.js`). And add the corresponding entry to your user settings so the plugin can load the mapper if the file with a specific file extension is loaded:
 
 ```JSON
+// "codemap.<file extension>": "<mapper file path>"
+
 "codemap.md": "E:\\User\\Projects\\VSCode\\mapper_md.js",
 ```
 
 ## Mapping with the generic mapper
 
-The plugin comes with a built-in _generic mapper_, which is a specially designed mapper that uses set of Regex values from the settings file to produce the map. While it's not as generic and powerful as a dedicated mapper it gives user ability to quickly add support for mapping new syntaxes by simply listing the most important tokens of the syntax (e.g. keywords) in the settings and avoid dealing with teh scripts.
+The plugin comes with a built-in _generic mapper_, which is a specially designed mapper that uses set of Regex values from the settings file to produce the map. While it's not as generic and powerful as a dedicated mapper it gives user ability to quickly add support for mapping new syntaxes by simply listing the most important tokens of the syntax (e.g. keywords) in the settings and avoid dealing with the scripts.
 
 Below is the sample of the MD syntax mapper, which deliverers the practically the same functionality as the `mapper_md.js` sample:
 
