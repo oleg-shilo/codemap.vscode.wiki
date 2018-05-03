@@ -134,6 +134,21 @@ And the produced map:
 
 ![](https://raw.githubusercontent.com/oleg-shilo/codemap.vscode/master/resources/images/sample2_md.png)
 
+When defining a generic mapper in the settings you can link multiple syntaxes (file extensions) to the same mapper. This is how Codemap links XML, SVG and XAML to the same mapper:
+```JSON
+"codemap.svg": "config:codemap.xml",
+"codemap.xaml": "config:codemap.xml",
+"codemap.xml": [
+  {
+    "pattern": "\\s<[^\\/|^\\!][\\w:]*",
+    "clear": "<",
+    "prefix": "",
+    "icon": "level3"
+  }
+],
+```
+
+
 ### Generic mapper rules
 
 `pattern`:   the pattern value for the RegExp to match the string that needs to be presented in the map.<br>
