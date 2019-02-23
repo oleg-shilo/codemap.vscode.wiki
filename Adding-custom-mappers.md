@@ -156,3 +156,48 @@ When defining a generic mapper in the settings you can link multiple syntaxes (f
 `prefix`:   Optional prefix to be added to the _code map_ entry displayed text (e.g. "section ").<br>
 `suffix`:   Optional suffix to be added to the _code map_ entry displayed text (e.g. ":").<br>
 `icon`:   The name of the predefined icon<br>
+
+### How To 
+
+_Hint_<br>
+When creating a custom generic mapper it is difficult to get it right from the first hit because your mapper will depend on the correctness of your regular expressions. Which in turn usually start working only after a few attempts. Thus it will be much easier if you implement a very generic mapper first and only then then start refining your regex patterns.
+
+#### Creating simple generic mapper
+Assume we need to create a mapper for the files with the extension '.x'. 
+Follow these very simple steps.
+
+- Open settings page<br>
+  ![](https://user-images.githubusercontent.com/16729806/53282653-d5997b00-378e-11e9-9f2a-d03a1dbc64fd.png)
+- Open _settings.json_ file<br>
+  ![](https://user-images.githubusercontent.com/16729806/53282666-ffeb3880-378e-11e9-8cc3-96467b357bc8.png)
+- Insert generic pattern
+  ```json
+    . . .
+    "codemap.x": [
+      {
+        "pattern": "function \\w*",
+        "icon": "function"
+      }
+    ],
+    . . .
+  ```
+  The configuration above will trigger building the code tree with nodes corresponding every line that starts from "function " word.
+- Trigger code map generation by pressing the refresh button:<br>
+  ![image](https://user-images.githubusercontent.com/16729806/53282866-121aa600-3792-11e9-9573-19aac9df6645.png)
+
+- Use one of the [online regex testing tools](https://www.regexpal.com/)  to refine your regex expression to serve your specific syntax.
+
+The regex from the sample above was taken from the PowerShell syntax mapper:
+```json
+"codemap.ps1": [
+  {
+    "pattern": "function \\w*",
+    "clear": "function ",
+    "suffix": "(...)",
+    "icon": "function"
+  }
+],
+``` 
+
+
+ 
