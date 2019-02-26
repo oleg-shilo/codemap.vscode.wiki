@@ -152,7 +152,7 @@ When defining a generic mapper in the settings you can link multiple syntaxes (f
 ### Generic mapper rules
 
 `pattern`:   the pattern value for the RegExp to match the string that needs to be presented in the map.<br>
-`clear`:   A |-delimited string values to be removed form the match returned by `pattern`.<br>
+`clear`:   A |-delimited string values (RegExp is allowed) to be removed form the match returned by `pattern`.<br>
 `prefix`:   Optional prefix to be added to the _code map_ entry displayed text (e.g. "section ").<br>
 `suffix`:   Optional suffix to be added to the _code map_ entry displayed text (e.g. ":").<br>
 `icon`:   The name of the predefined icon<br>
