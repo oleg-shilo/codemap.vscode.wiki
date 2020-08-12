@@ -24,6 +24,19 @@ Any mapper produces a map definition - collection of strings/lines where every l
 - level3
 - none
 
+Note, you can also use custom icons specified by absolute path: `path:<absolute path to svg icon file>`
+The path string can contain special token {theme} which is replaced at runtime with the word "dark" or "light". Depending on the VS theme.
+Sample (generic mapper):
+```json
+    "codemap.md": [
+      {
+          "pattern": "^(\\s*)### (.*)",
+          "clear": "###",
+          "prefix": " -",
+          "icon": "path:E:\\icons\\VSCode\\codemap\\{theme}\\custom_level_a.svg"
+      },
+```
+
 Below is a sample map definition produced by the built-in Python mapper:
 ```
 def settings()|1|function
