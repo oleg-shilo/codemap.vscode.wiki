@@ -1,19 +1,21 @@
-The most intriguing plugin's feature is the possibility to extend it to support new even most exotic syntaxes. 
+The most intriguing plugin's feature is the possibility to extend it to support new even the most exotic syntaxes. 
 
-There are two way of achieving this: with a dedicated mapper script or by using generic mapper with the syntax specific Regex definitions in the user settings. 
+There are two ways of achieving this: with a dedicated mapper script or by using a generic mapper with the syntax-specific Regex definitions in the user settings. 
+
+> When creating a new or editing an existing mapper, the easiest way to set up the environment is to execute VSCode either `CodeMap: Edit ...` or `CodeMap: Create ...` command.  
 
 ## Mapping basics
-Any mapper produces a map definition - collection of strings/lines where every line describes a _code map_ item via a very simple format:
+Any mapper produces a map definition - a collection of strings/lines where every line describes a _code map_ item via a very simple format:
 ```
 [indent]<name>|<line>|<icon>
 ```
-`indent` - the whitespace indent is optional and is used to express the code nesting (if applicable). Indentation wrks pretty much like in Python syntax.
+`indent` - the whitespace indent is optional and is used to express the code nesting (if applicable). Indentation works pretty much like in Python syntax.
 
-`name` - display name of the navigatable code member
+`name` - display the name of the navigatable code member
 
 `line` - line number to navigate to
 
-`icon` - name of the predefined icon:
+`icon` - the name of the predefined icon:
 - class
 - interface
 - function
@@ -25,7 +27,7 @@ Any mapper produces a map definition - collection of strings/lines where every l
 - none
 
 Note, you can also use custom icons specified by absolute path: `path:<absolute path to svg icon file>`
-The path string can contain special token {theme} which is replaced at runtime with the word "dark" or "light". Depending on the VS theme.
+The path string can contain a special token {theme} which is replaced at runtime with the word "dark" or "light". Depending on the VS theme.
 Sample (generic mapper):
 ```json
     "codemap.md": [
@@ -101,7 +103,7 @@ And the produced map:
 
 ![](https://raw.githubusercontent.com/oleg-shilo/codemap.vscode/master/resources/images/sample_md.png)
 
-In order to enable dedicated mapper you will need to save its content in the JavaScript file (e.g. `mapper_md.js`). And add the corresponding entry to your user settings so the plugin can load the mapper if the file with a specific file extension is loaded:
+To enable a dedicated mapper you will need to save its content in the JavaScript file (e.g. `mapper_md.js`). Add the corresponding entry to your user settings so the plugin can load the mapper if the file with a specific file extension is loaded:
 
 ```JSON
 // "codemap.<file extension>": "<mapper file path>"
@@ -111,9 +113,9 @@ In order to enable dedicated mapper you will need to save its content in the Jav
 
 ## Mapping with the generic mapper
 
-The plugin comes with a built-in _generic mapper_, which is a specially designed mapper that uses set of Regex values from the settings file to produce the map. While it's not as generic and powerful as a dedicated mapper it gives user ability to quickly add support for mapping new syntaxes by simply listing the most important tokens of the syntax (e.g. keywords) in the settings and avoid dealing with the scripts.
+The plugin comes with a built-in _generic mapper_, which is a specially designed mapper that uses a set of Regex values from the settings file to produce the map. While it's not as generic and powerful as a dedicated mapper it gives the user the ability to quickly add support for mapping new syntaxes by simply listing the most important tokens of the syntax (e.g. keywords) in the settings and avoid dealing with the scripts.
 
-Below is the sample of the MD syntax mapper, which deliverers the practically the same functionality as the `mapper_md.js` sample:
+Below is the sample of the MD syntax mapper, which deliverers practically the same functionality as the `mapper_md.js` sample:
 
 ```JSON
 "codemap.md": [
@@ -169,14 +171,14 @@ When defining a generic mapper in the settings you can link multiple syntaxes (f
 `prefix`:   Optional prefix to be added to the _code map_ entry displayed text (e.g. "section ").<br>
 `suffix`:   Optional suffix to be added to the _code map_ entry displayed text (e.g. ":").<br>
 `icon`:   The name of the predefined icon<br>
-`levelIndent`: Optional setting for to allow defining logical indent for otherwise non-indented items matching generic mapper definition (triggered by #32). This value defines not physical but logical indent that is assigned to the matching item that is non-indented at otherwise at runtime. For the cases of mixed indented/non-indented syntax like yours, this value needs to match the indent of the main (indented) syntax. Thus if your Python used 4 spaces to define first level nesting should be 4. And the second level - 8.<br>
+`levelIndent`: Optional setting to allow defining logical indent for otherwise non-indented items matching generic mapper definition (triggered by #32). This value defines not physical but logical indent that is assigned to the matching item that is non-indented at otherwise at runtime. For the cases of mixed indented/non-indented syntax like yours, this value needs to match the indent of the main (indented) syntax. Thus if your Python used 4 spaces to define first level nesting should be 4. And the second level - 8.<br>
 
 ### How To 
 
 _Hint_<br>
-When creating a custom generic mapper it is difficult to get it right from the first hit because your mapper will depend on the correctness of your regular expressions. Which in turn usually start working only after a few attempts. Thus it will be much easier if you implement a very generic mapper first and only then then start refining your regex patterns.
+When creating a custom generic mapper it is difficult to get it right from the first hit because your mapper will depend on the correctness of your regular expressions. Which in turn usually starts working only after a few attempts. Thus it will be much easier if you implement a very generic mapper first and only then start refining your regex patterns.
 
-#### Creating simple generic mapper
+#### Creating a simple generic mapper
 Assume we need to create a mapper for the files with the extension '.x'. 
 Follow these very simple steps.
 
@@ -195,7 +197,10 @@ Follow these very simple steps.
     ],
     . . .
   ```
-  The configuration above will trigger building the code tree with nodes corresponding every line that starts from "function " word.
+
+_You can automate the procedure above by executing VSCode command `"CodeMap: Create ..."`. It will create either a dedicated or generic mapper for the currently opened file type. And you can also use `"CodeMap: Edit ..."` command to open an already existing mapper for editing._
+
+The configuration above will trigger building the code tree with nodes corresponding to every line that starts from "function " word.
 - Trigger code map generation by pressing the refresh button:<br>
   ![image](https://user-images.githubusercontent.com/16729806/53282866-121aa600-3792-11e9-9573-19aac9df6645.png)
 
