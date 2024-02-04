@@ -103,6 +103,8 @@ And the produced map:
 
 ![](https://raw.githubusercontent.com/oleg-shilo/codemap.vscode/master/resources/images/sample_md.png)
 
+_You can automate the creation of the dedicated mapper skeleton code by executing VSCode command `"CodeMap: Create ..."`. It will create a dedicated mapper for the currently opened file type. And you can also use `"CodeMap: Edit ..."` command to open an already existing mapper for editing._
+
 To enable a dedicated mapper you will need to save its content in the JavaScript file (e.g. `mapper_md.js`). Add the corresponding entry to your user settings so the plugin can load the mapper if the file with a specific file extension is loaded:
 
 ```JSON
@@ -198,7 +200,7 @@ Follow these very simple steps.
     . . .
   ```
 
-_You can automate the procedure above by executing VSCode command `"CodeMap: Create ..."`. It will create either a dedicated or generic mapper for the currently opened file type. And you can also use `"CodeMap: Edit ..."` command to open an already existing mapper for editing._
+_You can automate the procedure above by executing VSCode command `"CodeMap: Create ..."`. It will create either a generic mapper for the currently opened file type. And you can also use `"CodeMap: Edit ..."` command to open an already existing mapper for editing._
 
 The configuration above will trigger building the code tree with nodes corresponding to every line that starts from "function " word.
 - Trigger code map generation by pressing the refresh button:<br>
