@@ -55,6 +55,25 @@ And this is how this map is transformed into the code tree:
 
 ![](https://raw.githubusercontent.com/oleg-shilo/codemap.vscode/master/resources/images/tree_mode.png)
 
+
+## Mapping configuration
+
+The information about the mapping rules is stored in the extension configuration (`settings.json` file).
+It is stored in this format: 
+
+```json
+"codemap.<file extension>": "<mapper information>",
+```
+
+None, Complex file extensions containing dots should be dot-escaped in the config file with the `/` character due to the VSCode limitations of not handling dots in the config names correctly.
+
+IE the mapper configuration for `*.git.md` files should be encoded in the setting.json as `codemap.git/md`:
+
+```json
+"codemap.git/md": "config:codemap.md",
+```
+
+
 ## Mapping with a dedicated mapper
 A dedicated mapper is nothing else but a JS file implementing a very simple routine (class `mapper` method `generate`) that produces the map definition by analyzing the VS document passed as a method parameter. 
 
