@@ -151,6 +151,8 @@ And the produced map:
 
 ![](https://raw.githubusercontent.com/oleg-shilo/codemap.vscode/master/resources/images/sample2_md.png)
 
+### Reusing mappers
+
 When defining a generic mapper in the settings you can link multiple syntaxes (file extensions) to the same mapper. This is how Codemap links XML, SVG and XAML to the same mapper:
 ```JSON
 "codemap.svg": "config:codemap.xml",
