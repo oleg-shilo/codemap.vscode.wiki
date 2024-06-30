@@ -24,7 +24,7 @@ Any mapper produces a map definition - a collection of strings/lines where every
 - level1
 - level2
 - level3
-- none
+- <leave icon property unassigned if you do not want any icon>
 
 Note, you can also use custom icons specified by absolute path: `path:<absolute path to svg icon file>`
 The path string can contain a special token {theme} which is replaced at runtime with the word "dark" or "light". Depending on the VS theme.
