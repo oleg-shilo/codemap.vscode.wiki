@@ -24,7 +24,7 @@ Any mapper produces a map definition - a collection of strings/lines where every
 - level1
 - level2
 - level3
-- <leave icon property unassigned if you do not want any icon>
+- &lt;leave icon property unassigned if you do not want any icon&gt;
 
 Note, you can also use custom icons specified by absolute path: `path:<absolute path to svg icon file>`
 The path string can contain a special token {theme} which is replaced at runtime with the word "dark" or "light". Depending on the VS theme.
@@ -38,6 +38,8 @@ Sample (generic mapper):
           "icon": "path:E:\\icons\\VSCode\\codemap\\{theme}\\custom_level_a.svg"
       },
 ```
+
+You can also use an emoji character for `icon`. In this case, the tree node icon will be empty and the emoji character will be placed in the very first position of the node title. This is a pure syntactic sugar feature and the same can be achieved by returning the emoji character as a prefix pf the `name`.
 
 Below is a sample map definition produced by the built-in Python mapper:
 ```
