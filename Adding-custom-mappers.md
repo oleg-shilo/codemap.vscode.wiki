@@ -39,7 +39,7 @@ Sample (generic mapper):
       },
 ```
 
-You can also use an emoji character for `icon`. In this case, the tree node icon will be empty and the emoji character will be placed in the very first position of the node title. This is a pure syntactic sugar feature and the same can be achieved by returning the emoji character as a prefix pf the `name`.
+You can also use an emoji character for `icon`. In this case, the tree node icon will be empty and the emoji character will be placed in the very first position of the node title. This is a pure syntactic sugar feature and the same can be achieved by returning the emoji character as a prefix in the `name`.
 
 Below is a sample map definition produced by the built-in Python mapper:
 ```
