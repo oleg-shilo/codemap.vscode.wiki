@@ -195,7 +195,7 @@ When defining a generic mapper in the settings you can link multiple syntaxes (f
 `clear`:   A |-delimited string values (RegExp is allowed) to be removed form the match returned by `pattern`.<br>
 `prefix`:   Optional prefix to be added to the _code map_ entry displayed text (e.g. "section ").<br>
 `suffix`:   Optional suffix to be added to the _code map_ entry displayed text (e.g. ":").<br>
-`icon`:   The name of the predefined icon<br>
+`icon`:   The name of the predefined icon, icon path value (`path:...`) or an emoji character<br>
 `levelIndent`: Optional setting to allow defining logical indent for otherwise non-indented items matching generic mapper definition (triggered by #32). This value defines not physical but logical indent that is assigned to the matching item that is non-indented at otherwise at runtime. For the cases of mixed indented/non-indented syntax like yours, this value needs to match the indent of the main (indented) syntax. Thus if your Python used 4 spaces to define first level nesting should be 4. And the second level - 8.<br>
 
 ### How To 
