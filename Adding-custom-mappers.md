@@ -75,6 +75,18 @@ IE the mapper configuration for `*.git.md` files should be encoded in the settin
 "codemap.git/md": "config:codemap.md",
 ```
 
+### IMPORTANT:
+If you want to replace the default mapper that comes with the extension out of the box (e.g. for JSON, MD), you will need to specify a special suffix `overloaded` in the config key name so the extension knows that you are replacing the existing mapper:
+
+```json
+"codemap.overloaded.md": "D:\\Dropbox_local\\software\\V\\Visual Studio Code\\extensions\\mapper_md.js",
+```
+
+Otherwise, you may get the runtime error if the type of the default mapper (regex vs dedicated) does not match a new mapper overload:
+```txt
+Regex-based definition of the mapping rules for Markup syntax.
+Incorrect type. Expected "array".
+```
 
 ## Mapping with a dedicated mapper
 A dedicated mapper is nothing else but a JS file implementing a very simple routine (class `mapper` method `generate`) that produces the map definition by analyzing the VS document passed as a method parameter. 
