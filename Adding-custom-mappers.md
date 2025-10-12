@@ -1,4 +1,4 @@
-The most intriguing plugin's feature is the possibility to extend it to support new even the most exotic syntaxes. 
+The most intriguing plugin's feature is the possibility to extend it to support new events, even the most exotic syntaxes. 
 
 There are two ways of achieving this: with a dedicated mapper script or by using a generic mapper with the syntax-specific Regex definitions in the user settings. 
 
@@ -7,11 +7,11 @@ There are two ways of achieving this: with a dedicated mapper script or by using
 ## Mapping basics
 Any mapper produces a map definition - a collection of strings/lines where every line describes a _code map_ item via a very simple format:
 ```
-[indent]<name>|<line>|<icon>
+[indent]<display_name>|<line>|<icon>[|<name>]
 ```
 `indent` - the whitespace indent is optional and is used to express the code nesting (if applicable). Indentation works pretty much like in Python syntax.
 
-`name` - display the name of the navigatable code member
+`display_name` - display the name of the navigatable code member
 
 `line` - line number to navigate to
 
@@ -25,9 +25,12 @@ Any mapper produces a map definition - a collection of strings/lines where every
 - level2
 - level3
 - &lt;leave icon property unassigned if you do not want any icon&gt;
+- &lt;you can use emoji as your icon&gt;
+
+`name` - an optional name of the member type that appears in the display filter "CodeMap Settings".
 
 Note, you can also use custom icons specified by absolute path: `path:<absolute path to svg icon file>`
-The path string can contain a special token {theme} which is replaced at runtime with the word "dark" or "light". Depending on the VS theme.
+The path string can contain a special token {theme}, which is replaced at runtime with the word "dark" or "light". Depending on the VS theme.
 Sample (generic mapper):
 ```json
     "codemap.md": [
@@ -35,11 +38,12 @@ Sample (generic mapper):
           "pattern": "^(\\s*)### (.*)",
           "clear": "###",
           "prefix": " -",
-          "icon": "path:E:\\icons\\VSCode\\codemap\\{theme}\\custom_level_a.svg"
+          "icon": "path:E:\\icons\\VSCode\\codemap\\{theme}\\custom_level_a.svg",
+          "name": "Heading 3"
       },
 ```
 
-You can also use an emoji character for `icon`. In this case, the tree node icon will be empty and the emoji character will be placed in the very first position of the node title. This is a pure syntactic sugar feature and the same can be achieved by returning the emoji character as a prefix in the `name`.
+You can also use an emoji character for `icon`. In this case, the tree node icon will be empty, and the emoji character will be placed in the very first position of the node title. This is a pure syntactic sugar feature, and the same can be achieved by returning the emoji character as a prefix in the `name`.
 
 Below is a sample map definition produced by the built-in Python mapper:
 ```
@@ -89,7 +93,7 @@ Incorrect type. Expected "array".
 ```
 
 ## Mapping with a dedicated mapper
-A dedicated mapper is nothing else but a JS file implementing a very simple routine (class `mapper` method `generate`) that produces the map definition by analyzing the VS document passed as a method parameter. 
+A dedicated mapper is nothing but a JS file implementing a very simple routine (class `mapper` method `generate`) that produces the map definition by analysing the VS document passed as a method parameter. 
 
 The sample below is a simple mapper that produces the map of the MD (Markdown syntax) file. The mapping handles entries for lines starting with `'###'`, `'##'`, `#` and containing images. 
 
@@ -138,7 +142,7 @@ And the produced map:
 
 _You can automate the creation of the dedicated mapper skeleton code by executing VSCode command `"CodeMap: Create ..."`. It will create a dedicated mapper for the currently opened file type. And you can also use `"CodeMap: Edit ..."` command to open an already existing mapper for editing._
 
-To enable a dedicated mapper you will need to save its content in the JavaScript file (e.g. `mapper_md.js`). Add the corresponding entry to your user settings so the plugin can load the mapper if the file with a specific file extension is loaded:
+To enable a dedicated mapper, you will need to save its content in the JavaScript file (e.g. `mapper_md.js`). Add the corresponding entry to your user settings so the plugin can load the mapper if the file with a specific file extension is loaded:
 
 ```JSON
 // "codemap.<file extension>": "<mapper file path>"
@@ -148,9 +152,9 @@ To enable a dedicated mapper you will need to save its content in the JavaScript
 
 ## Mapping with the generic mapper
 
-The plugin comes with a built-in _generic mapper_, which is a specially designed mapper that uses a set of Regex values from the settings file to produce the map. While it's not as generic and powerful as a dedicated mapper it gives the user the ability to quickly add support for mapping new syntaxes by simply listing the most important tokens of the syntax (e.g. keywords) in the settings and avoid dealing with the scripts.
+The plugin comes with a built-in _generic mapper_, which is a specially designed mapper that uses a set of Regex values from the settings file to produce the map. While it's not as generic and powerful as a dedicated mapper, it gives the user the ability to quickly add support for mapping new syntaxes by simply listing the most important tokens of the syntax (e.g. keywords) in the settings and avoiding dealing with the scripts.
 
-Below is the sample of the MD syntax mapper, which deliverers practically the same functionality as the `mapper_md.js` sample:
+Below is a sample of the MD syntax mapper, which delivers practically the same functionality as the `mapper_md.js` sample:
 
 ```JSON
 "codemap.md": [
@@ -186,7 +190,7 @@ And the produced map:
 
 ### Reusing mappers
 
-When defining a generic mapper in the settings you can link multiple syntaxes (file extensions) to the same mapper. This is how Codemap links XML, SVG and XAML to the same mapper:
+When defining a generic mapper in the settings, you can link multiple syntaxes (file extensions) to the same mapper. This is how Codemap links XML, SVG and XAML to the same mapper:
 ```JSON
 "codemap.svg": "config:codemap.xml",
 "codemap.xaml": "config:codemap.xml",
@@ -204,16 +208,16 @@ When defining a generic mapper in the settings you can link multiple syntaxes (f
 ### Generic mapper rules
 
 `pattern`:   the pattern value for the RegExp to match the string that needs to be presented in the map.<br>
-`clear`:   A |-delimited string values (RegExp is allowed) to be removed form the match returned by `pattern`.<br>
+`clear`:   A |-delimited string values (RegExp is allowed) to be removed from the match returned by `pattern`.<br>
 `prefix`:   Optional prefix to be added to the _code map_ entry displayed text (e.g. "section ").<br>
 `suffix`:   Optional suffix to be added to the _code map_ entry displayed text (e.g. ":").<br>
 `icon`:   The name of the predefined icon, icon path value (`path:...`) or an emoji character<br>
-`levelIndent`: Optional setting to allow defining logical indent for otherwise non-indented items matching generic mapper definition (triggered by #32). This value defines not physical but logical indent that is assigned to the matching item that is non-indented at otherwise at runtime. For the cases of mixed indented/non-indented syntax like yours, this value needs to match the indent of the main (indented) syntax. Thus if your Python used 4 spaces to define first level nesting should be 4. And the second level - 8.<br>
+`levelIndent`: Optional setting to allow defining logical indent for otherwise non-indented items matching generic mapper definition (triggered by #32). This value defines not physical but logical indentation that is assigned to the matching item that is non-indented otherwise at runtime. For the cases of mixed indented/non-indented syntax like yours, this value needs to match the indent of the main (indented) syntax. Thus, if your Python uses 4 spaces to define first-level nesting, it should be 4. And the second level - 8.<br>
 
 ### How To 
 
 _Hint_<br>
-When creating a custom generic mapper it is difficult to get it right from the first hit because your mapper will depend on the correctness of your regular expressions. Which in turn usually starts working only after a few attempts. Thus it will be much easier if you implement a very generic mapper first and only then start refining your regex patterns.
+When creating a custom generic mapper, it is difficult to get it right from the first hit because your mapper will depend on the correctness of your regular expressions. Which, in turn, usually starts working only after a few attempts. Thus, it will be much easier if you implement a very generic mapper first and only then start refining your regex patterns.
 
 #### Creating a simple generic mapper
 Assume we need to create a mapper for the files with the extension '.x'. 
