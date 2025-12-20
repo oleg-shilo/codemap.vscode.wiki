@@ -210,6 +210,7 @@ When defining a generic mapper in the settings, you can link multiple syntaxes (
 `pattern`:   the pattern value for the RegExp to match the string that needs to be presented in the map.<br>
 `clear`:   A |-delimited string values (RegExp is allowed) to be removed from the match returned by `pattern`.<br>
 `prefix`:   Optional prefix to be added to the _code map_ entry displayed text (e.g. "section ").<br>
+            Note, the node title is a subject of trimming, so the prefix cannot be just a naked whitespace character sequence. Thus, you want the prefix to be a no-text string, you will have to resort to some "fake space" characters. This is the most common one `"prefix": "\u00A0\u00A0"`<br>
 `suffix`:   Optional suffix to be added to the _code map_ entry displayed text (e.g. ":").<br>
 `icon`:   The name of the predefined icon, icon path value (`path:...`) or an emoji character<br>
 `levelIndent`: Optional setting to allow defining logical indent for otherwise non-indented items matching generic mapper definition (triggered by #32). This value defines not physical but logical indentation that is assigned to the matching item that is non-indented otherwise at runtime. For the cases of mixed indented/non-indented syntax like yours, this value needs to match the indent of the main (indented) syntax. Thus, if your Python uses 4 spaces to define first-level nesting, it should be 4. And the second level - 8.<br>
